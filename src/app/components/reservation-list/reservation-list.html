@@ -1,0 +1,104 @@
+<div class="min-h-screen bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
+  <!-- Card Principal Centrado -->
+  <section class="max-w-5xl mx-auto bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden">
+
+    <!-- Encabezado -->
+    <div class="px-6 py-4 border-b border-gray-100 flex justify-between items-center bg-white">
+      <div>
+        <h1 class="text-xl font-bold text-gray-800">Gestión de Reservas</h1>
+        <p class="text-sm text-gray-500">Listado actualizado de clientes y servicios</p>
+      </div>
+      <button
+        routerLink="/new"
+        class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors hover:cursor-pointer">
+        + Nueva Reserva
+      </button>
+    </div>
+
+    <!-- Tabla -->
+    <div class="overflow-x-auto">
+      <table class="w-full text-left border-collapse">
+        <thead class="bg-gray-50 text-gray-600 uppercase text-xs font-semibold">
+          <tr>
+            <th class="px-6 py-3">Cliente</th>
+            <th class="px-6 py-3">Servicio</th>
+            <th class="px-6 py-3">Fecha y Hora</th>
+            <th class="px-6 py-3 text-center">Estado</th>
+            <th class="px-6 py-3 text-center w-px">Notas</th>
+            <th class="px-6 py-3 text-center w-px whitespace-nowrap">Acciones</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-100">
+          @for (reserva of reservas(); track reserva.id) {
+            <tr class="hover:bg-gray-50 transition-colors">
+              <td class="px-6 py-4">
+                <div class="font-medium text-gray-900">{{ reserva.customerName }}</div>
+                <div class="text-xs text-gray-500">{{ reserva.email }}</div>
+              </td>
+              <td class="px-6 py-4 text-sm text-gray-600">
+                {{ reserva.service }}
+              </td>
+              <td class="px-6 py-4 text-sm text-gray-600">
+                <div>{{ reserva.date }}</div>
+                <div class="text-xs font-bold text-indigo-600">{{ reserva.time }}</div>
+              </td>
+              <td class="px-6 py-4 text-center">
+                <span [ngClass]="{
+                      'bg-green-100 text-green-700': reserva.status === Status.ACTIVE,
+                      'bg-blue-100 text-blue-700': reserva.status === Status.COMPLETED,
+                      'bg-red-100 text-red-700': reserva.status === Status.CANCELED
+                    }" class="px-2.5 py-0.5 rounded-full text-xs font-medium">
+                  {{ reserva.status }}
+                </span>
+              </td>
+              <td class="px-6 py-4 text-center">
+                @if (reserva.message) {
+                  <!-- Contenedor del Tooltip -->
+                  <div class="relative group inline-block">
+                    <!-- ICONO DE SOBRE (Mensaje) -->
+                    <svg xmlns="http://w3.org" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" 
+                      class="w-6 h-6 text-indigo-500 cursor-help hover:text-indigo-700 transition-colors">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75" />
+                    </svg>
+              
+                    <!-- El Popup (Tooltip) -->
+                    <div class="invisible group-hover:visible opacity-0 group-hover:opacity-100 transition-opacity absolute z-10 bottom-full left-1/2 -translate-x-1/2 mb-2 w-48 p-2 bg-gray-800 text-white text-xs rounded shadow-lg">
+                      {{ reserva.message }}
+                      <!-- Triangulito del globo -->
+                      <div class="absolute top-full left-1/2 -translate-x-1/2 border-8 border-transparent border-t-gray-800"></div>
+                    </div>
+                  </div>
+                } @else {
+                  <span class="text-gray-300">—</span>
+                }
+              </td>
+              <td class="px-6 py-4 text-center w-px whitespace-nowrap">
+                <div class="flex justify-end gap-2">
+                  @if (reserva.status === Status.ACTIVE) {
+                    <button (click)="cancel(reserva.id!)"
+                      class="text-red-600 hover:bg-red-600 hover:text-red-100 hover:cursor-pointer text-sm font-medium border-2 border-red-600 rounded px-2 py-0.5">
+                      Cancelar
+                    </button>
+                  }
+                  @if (reserva.status === Status.ACTIVE) {
+                    <button (click)="complete(reserva.id!)"
+                      class="text-blue-600 hover:bg-blue-600 hover:text-blue-100 hover:cursor-pointer text-sm font-medium border-2 border-blue-600 rounded px-2 py-0.5">
+                      Completar
+                    </button>
+                  }
+                </div>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="6" class="px-6 py-10 text-center text-gray-400 italic">
+                No hay reservas registradas actualmente.
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+  </section>
+</div>

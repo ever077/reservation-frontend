@@ -1,59 +1,111 @@
-# ReservationFrontend
+# 📅 Reservation System - Frontend
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.5.
+Sistema de gestión de reservas desarrollado con **Angular 21** (Standalone Components). Esta aplicación permite a los usuarios visualizar, crear y gestionar estados de reservas de servicios de forma dinámica y eficiente.
 
-## Development server
+## 🚀 Características
 
-To start a local development server, run:
+- **Gestión de Reservas:** Visualización en tiempo real mediante una tabla interactiva.
+- **Formularios Reactivos:** Validación estricta de datos (Email, campos obligatorios, longitudes mínimas).
+- **Arquitectura Moderna:** Uso de **Signals** para un manejo de estado reactivo y eficiente.
+- **Diseño Responsivo:** Interfaz construida con **Tailwind CSS**, adaptable a móviles y escritorio.
+- **Navegación Fluida:** Implementación de Angular Router para una experiencia Single Page Application (SPA).
+- **Consumo de API:** Uso de la API [reservation-backend](https://github.com/ever077/reservation-backend.git) creada con **Spring Boot**.
 
+## 📸 Vista Previa
+
+### Listado de Reservas
+<img src="./screenshots/listado.png" alt="Listado de Reservas" width="700">
+
+### Nueva Reserva
+<img src="./screenshots/formulario.png" alt="Formulario de Registro" width="500">
+
+> **Aclaraciónes:**
+> - El botón de "Confirmar Reserva" se habilita al completar el formulario.
+> - Debajo de los campos se muestran las advertencias.
+
+## 🛠️ Stack Tecnológico
+
+- **Framework:** Angular 21
+- **Lenguaje:** TypeScript
+- **Estilos:** Tailwind CSS
+- **Estado:** Angular Signals
+- **Validaciones:** Reactive Forms
+
+## 📁 Estructura del Proyecto
+
+```text
+src/app/
+├── components/          # Componentes reutilizables (list, form, etc.)
+├── models/              # Interfaces y Enums (Reservation, Status)
+├── services/            # Lógica de comunicación con la API (HttpClient)
+├── app.routes.ts        # Definición de rutas de navegación
+└── app.config.ts        # Configuración global del proyecto
+environments/
+└── environments.ts
+```
+
+## 📋 Requisitos Previos
+
+Este proyecto requiere que el servidor backend esté en ejecución. El repositorio correspondiente es:
+* **Backend:** [reservation-backend](https://github.com/ever077/reservation-backend.git)
+  * **Stack:** Spring Boot 4
+  * **Base de Datos:** PostgreSQL 18
+  * **Puerto por defecto:** 8080
+
+
+## ⚙️ Instalación y Uso
+
+1. Clonar el repositorio
+```bash
+git clone https://github.com/ever077/reservation-frontend.git
+cd reservation-frontend
+
+Usa el código con precaución.
+```
+
+2. Instalar dependencias
+```bash
+npm install
+```
+
+3. Configurar entorno
+Asegúrate de que la URL de tu backend en Spring Boot coincida en el archivo `src/environments/environment.ts`:
+```typescript
+export const environment = {
+  apiUrl: 'http://localhost:8080/api/v1/reservations'
+};
+```
+
+4. Ejecutar servidor de desarrollo
 ```bash
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Navega a `http://localhost:4200/`. La aplicación se recargará automáticamente si realizas cambios.
 
-## Code scaffolding
+## 🧪 Pruebas y Calidad
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+Para ejecutar las pruebas unitarias con **Vitest**:
 
 ```bash
 ng test
 ```
 
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
+Para generar el bundle de producción:
 
 ```bash
-ng e2e
+ng build
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+## ✒️ Autor
 
-## Additional Resources
+Proyecto desarrollado por **Godoy, Ever Dario** (4E-Software) como parte de la formación práctica en DevSeniorCode.
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+**Github:** [ever077](https://github.com/ever077/)
+
+
+**Nota:** Este proyecto es educativo y está diseñado para demostrar habilidades en el desarrollo de microservicios y aplicaciones empresariales.
+
+---
+
+⌨️ con ❤️ por Ever 😊
